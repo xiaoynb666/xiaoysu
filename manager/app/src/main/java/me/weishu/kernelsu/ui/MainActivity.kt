@@ -52,6 +52,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigationevent.NavigationEventInfo
+import com.xiaoy.snow.SnowOverlay
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import kotlinx.coroutines.Dispatchers
@@ -283,6 +284,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+        SnowOverlay.attach(this)
     }
 
     override fun onNewIntent(intent: Intent) {
