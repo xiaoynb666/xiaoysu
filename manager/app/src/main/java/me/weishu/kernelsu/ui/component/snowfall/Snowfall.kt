@@ -15,6 +15,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import me.weishu.kernelsu.R
 import kotlin.math.cos
 import kotlin.random.Random
@@ -98,10 +100,14 @@ fun Snowfall(
 
             val bitmap = bitmaps[p.imageIndex % bitmaps.size]
             val alpha = (p.alpha * config.alphaMultiplier).coerceIn(0f, 1f)
+            val half = p.size / 2f
             rotate(p.rotation, Offset(p.x, p.y)) {
                 drawImage(
                     image = bitmap,
-                    topLeft = Offset(p.x - p.size / 2, p.y - p.size / 2),
+                    srcOffset = IntOffset.Zero,
+                    srcSize = IntSize(bitmap.width, bitmap.height),
+                    dstOffset = IntOffset((p.x - half).toInt(), (p.y - half).toInt()),
+                    dstSize = IntSize(p.size.toInt(), p.size.toInt()),
                     alpha = alpha,
                 )
             }
