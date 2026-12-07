@@ -215,6 +215,7 @@ fun HomePagerMiuix(
             Snowfall(config = snowConfig, modifier = Modifier.fillMaxSize())
         }
     }
+    }
     if (showSnowDialog) {
         SnowfallSettingsDialog(onDismiss = {
             showSnowDialog = false
